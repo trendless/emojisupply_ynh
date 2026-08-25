@@ -1,0 +1,56 @@
+#:schema https://raw.githubusercontent.com/YunoHost/apps/main/schemas/manifest.v2.schema.json
+
+packaging_format = 2
+
+id = "emojisupply"
+name = "Emoji Supply"
+description.en = "Emoji kitchen and Emoji wallpaper generator"
+description.fr = ""
+
+version = "2024.08.30~ynh1"
+
+maintainers = ["trendless"]
+
+[upstream]
+license = "MIT"
+demo = "https://emoji.supply/"
+code = "https://github.com/alcor/emoji-supply"
+
+[integration]
+yunohost = ">= 12.1.17"
+helpers_version = "2.1"
+architectures = "all"
+multi_instance = true
+
+ldap = false
+sso = false
+
+disk = "2M"
+ram.build = "50M"
+ram.runtime = "50M"
+
+[install]
+    [install.domain]
+    type = "domain"
+
+    [install.init_main_permission]
+    type = "group"
+    default = "visitors"
+
+[resources]
+
+    [resources.sources]
+
+        [resources.sources.main]
+        url = "https://github.com/alcor/emoji-supply/archive/c84b4dcc98af4acc6a77504050ff9d76c1bccea8.tar.gz"
+        sha256 = "a4f0efd4384c57a002ab5e40a9869e2e55705f3a02f39251a729ee00c69f3bb8"
+
+        autoupdate.strategy = "latest_github_commit"
+
+    [resources.system_user]
+
+    [resources.install_dir]
+    group = "www-data:r-x"
+
+    [resources.permissions]
+    main.url = "/"
